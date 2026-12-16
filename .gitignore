@@ -19,3 +19,14 @@ env/
 *.swp
 
 # NOTA: os arquivos .dat em firmware/ SAO o firmware e devem ser versionados.
+
+# Firmware: so o build principal (2.57) e o de fabrica (2.28) sao versionados.
+# Builds intermediarios ficam apenas na maquina de quem os gerou.
+firmware/patched_switch_2.4[89].dat
+firmware/patched_switch_2.5[0-6].dat
+firmware/patched_antireset_*.dat
+
+# Scratch de engenharia reversa (capturas HID, dumps e payloads .bin)
+.work/cap_*.txt
+.work/*.bin
+.work/bt_state.txt
