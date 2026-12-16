@@ -2,8 +2,8 @@
 
 Firmware alternativo para o adaptador **8BitDo GBros** que faz o adaptador reconhecer e
 mapear corretamente a **guitarra** e a **bateria** do *Guitar Hero World Tour* (Wii), expondo-as
-como um controle de **console** e de **PC** — pronto para o **Stage Tour** (Switch 2 e PC) e
-para o **Clone Hero** (PC).
+como um controle de **console** e de **PC** — a **guitarra** pronta para o **Stage Tour**
+(Switch 2 e PC) e para o **Clone Hero** (PC); a **bateria**, **apenas no PC** (Clone Hero).
 
 - **Firmware principal (use este):** [`firmware/patched_switch_2.57.dat`](firmware/patched_switch_2.57.dat) — versão **v2.57**
 - **Firmware base:** 8BitDo oficial **v2.28** (`firmware/gbros_2.28_original.dat`)
@@ -22,6 +22,10 @@ para o **Clone Hero** (PC).
 > O **Stage Tour** ([stagetour.com](https://stagetour.com)) roda no **Switch 2** (modo Switch /
 > Pro Controller) **e** no **PC** (modo XInput). A **mesma firmware** cobre os dois — e também o
 > **Clone Hero** no PC. Não há build separado por plataforma.
+>
+> **Instrumentos:** a **guitarra** funciona no **Stage Tour** (Switch 2 e PC) e no **Clone Hero**
+> (PC). A **bateria** funciona **apenas no PC (Clone Hero)** — o **Stage Tour não aceita** a
+> bateria de 5 pads do GH:WT.
 
 ---
 
@@ -41,8 +45,10 @@ O firmware oficial do GBros não reconhece os IDs de extensão da guitarra e bat
 5. **Habilita o thumbstick da guitarra** (analógico esquerdo) e coloca o **whammy** no
    **analógico direito X**.
 
-Resultado: guitarra e bateria funcionando como **Pro Controller** (Switch) e como controle
-**Xbox 360 (XInput)** no PC.
+Resultado: a **guitarra** funcionando como **Pro Controller** (Switch, para o **Stage Tour**) e
+como controle **Xbox 360 / XInput** no PC (**Stage Tour** e **Clone Hero**); a **bateria**
+funcionando **apenas no PC** (**Clone Hero**), pois o **Stage Tour não aceita** a bateria de
+5 pads do GH:WT.
 
 ---
 
@@ -62,7 +68,8 @@ Resultado: guitarra e bateria funcionando como **Pro Controller** (Switch) e com
 - **Stage Tour** — https://stagetour.com — em uma destas plataformas:
   - **Nintendo Switch 2** (modo Switch / Pro Controller), ou
   - **PC** (modo XInput / Xbox 360).
-- Opcional no **PC**: **Clone Hero** — https://clonehero.net (modo XInput).
+- Opcional no **PC**: **Clone Hero** — https://clonehero.net (modo XInput) — **necessário para
+  a bateria** (o Stage Tour não a suporta).
 
 ---
 
@@ -151,11 +158,14 @@ e o host.
    fica **fixo**. O Switch 2 vê o adaptador como **Pro Controller** (`057e:2009`).
 3. **LED de mapeamento:** **vermelho = Switch Pro**, **verde = GameCube**. Para alternar,
    **segure `L + R + A + B + START`**. Use **vermelho/Switch Pro**.
-4. Plugue a **guitarra** (ou bateria) GH:WT na **porta de extensão Wii** do GBros.
+4. Plugue a **guitarra** GH:WT na **porta de extensão Wii** do GBros.
    Com a v2.48+ o "liga/desliga" ao plugar não acontece mais (anti-reset).
 5. Abra o **Stage Tour** e escolha o modo guitarra (Lead/Groove/Arcade). Os **5 trastes**, o
    **strum** e o **whammy** respondem.
 
+> **Bateria:** não há suporte a bateria no modo Switch / Stage Tour — o jogo **não aceita** a
+> bateria de 5 pads do GH:WT. Use a bateria **apenas no PC**, via **Clone Hero** (§4.3).
+>
 > **Problema conhecido (cabo):** com o **cabo USB** o console mostra "sincronizado" mas
 > **não registra o controle**. Use **Bluetooth** por enquanto.
 
@@ -175,6 +185,9 @@ e o host.
 2. Abra o **Clone Hero** (https://clonehero.net) e mapeie o controle se necessário.
    Mapeamento recomendado: **Verde→A, Vermelho→B, Amarelo→Y, Azul→X, Laranja→LB**,
    strum **↑/↓→D-Pad ↑/↓**, **Plus→Start**, **Minus→Back**, **Whammy→analógico direito X**.
+
+> **É aqui que a bateria funciona.** O **Clone Hero** (no PC) aceita a **bateria** de 5 pads do
+> GH:WT — no **Stage Tour** ela **não** é suportada. Mapeamento da bateria na §5.
 
 ---
 
@@ -208,6 +221,10 @@ e o host.
 > **whammy** e o **thumbstick** ficam nos mesmos analógicos nos dois modos.
 
 ### Bateria
+
+> **Somente no PC (Clone Hero / modo XInput).** O **Stage Tour não aceita** a bateria de 5 pads
+> do GH:WT, portanto não há suporte a bateria no Switch 2.
+
 | Entrada (bateria GH:WT) | Saída |
 |---|---|
 | Pad Verde | **A** |
@@ -227,6 +244,8 @@ No analógico da bateria, o centro fica em `0x20` com uma zona morta de `±8`
 
 ## 6. Limitações conhecidas
 
+- **A bateria funciona apenas no PC (Clone Hero).** O **Stage Tour não aceita** a bateria de
+  5 pads do GH:WT (não há kit legado suportado), portanto não há suporte a bateria no Switch 2.
 - **Tilt (inclinar a guitarra para soltar o Star Power) não funciona.** O sensor de tilt
   era o acelerômetro do **Wiimote** — a guitarra em si não tem acelerômetro. Como o GBros
   lê apenas a extensão, o tilt é fisicamente impossível por esse caminho.
@@ -257,9 +276,8 @@ No analógico da bateria, o centro fica em `0x20` com uma zona morta de `±8`
   `axes[0]=esq. X`, `axes[1]=esq. Y`, `axes[2]=dir. X`, `axes[3]=dir. Y`. Por isso o whammy
   aparece no **analógico direito X** nos **dois** modos.
 
-> Para o detalhamento de engenharia reversa (endereços, hook, rotina hand-encoded, cadeia de
-> patches), veja [AGENTS.md](AGENTS.md) e [HANDOVER.md](HANDOVER.md) — e as notas completas em
-> [.work/re-switch-notes.md](.work/re-switch-notes.md).
+> Para mais detalhes de engenharia reversa (endereços, hooks, cadeia de patches), veja
+> [AGENTS.md](AGENTS.md).
 
 ---
 
@@ -268,26 +286,21 @@ No analógico da bateria, o centro fica em `0x20` com uma zona morta de `±8`
 ```
 gbros-ghwt-firmware/
 ├── README.md                          # este arquivo (usuário final)
-├── AGENTS.md                          # guia de bootstrap p/ agentes (build/gravação)
-├── HANDOVER.md                        # handover operacional + RE
+├── AGENTS.md                          # guia de bootstrap p/ agentes (gravação)
 ├── LICENSE                            # licença MIT
 ├── firmware/
 │   ├── patched_switch_2.57.dat        # ★ build principal (v2.57 — Switch + PC)
+│   ├── patched_guitar_2.46.dat        # build antigo (só XInput / 2.46)
 │   └── gbros_2.28_original.dat        # firmware oficial de fábrica (rollback)
-├── tools/
-│   ├── flash.py                       # gravador (protocolo eBitDo / fwupd, via HID)
-│   ├── monitor.py                     # monitor de reports HID para validação
-│   └── requirements.txt               # dependência Python (hidapi)
-└── .work/
-    ├── 8cryptdo/                      # 8CryptDo (decifra/recifra o payload)
-    ├── patch_*.py                     # patches reproduzíveis (cadeia 248 → 257)
-    ├── disarm.py, diff.py             # utilitários de RE (disassembly / diff)
-    └── re-switch-notes.md             # notas completas de engenharia reversa
+└── tools/
+    ├── flash.py                       # gravador (protocolo eBitDo / fwupd, via HID)
+    ├── monitor.py                     # monitor de reports HID para validação
+    └── requirements.txt               # dependência Python (hidapi)
 ```
 
-> Os **builds intermediários** (`patched_switch_2.4x/2.5x.dat`) e o *scratch* de RE
-> (capturas HID `.work/cap_*.txt`, dumps e payloads `.bin`) **não** são versionados — veja
-> `.gitignore`.
+> O repo versiona apenas o **build principal (2.57)**, o build antigo **2.46** e o **firmware
+> de fábrica (2.28)**. Os **builds intermediários** (`patched_switch_2.4x/2.5x.dat`) **não** são
+> versionados — veja `.gitignore`.
 
 ---
 
